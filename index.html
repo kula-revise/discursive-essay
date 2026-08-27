@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kula Revise | Discursive Essay</title>
+<style>
+:root{
+  --paper:#FFFDF5; --sheet:#FFFFFF; --ink:#14130F; --ink-soft:#56534A;
+  --accent:#FFD400; --accent-ink:#14130F; --rule:#E3DFCF;
+  --good:#0F6B3F; --good-bg:#E6F3EA; --miss:#C1121F; --miss-bg:#FBE3E4;
+  --shadow:0 1px 0 rgba(20,19,15,.06);
+  --sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+body.dark{
+  --paper:#14130F; --sheet:#1C1A15; --ink:#F5F2E8; --ink-soft:#A9A497;
+  --accent:#FFE24A; --accent-ink:#14130F; --rule:#33302A;
+  --good:#6EDA9B; --good-bg:#12301F; --miss:#FF6B5E; --miss-bg:#3A1512;
+  --shadow:0 1px 0 rgba(0,0,0,.4);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:17px;line-height:1.6;padding-bottom:6rem;
+}
+.wrap{max-width:44rem;margin:0 auto;padding:1.1rem 1.15rem 0}
+
+/* ---- top bar ---- */
+.bar{position:sticky;top:0;z-index:30;background:var(--paper);
+  padding:.7rem 0 .55rem;border-bottom:1px solid var(--rule)}
+.bar-row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-soft)}
+.track{height:3px;background:var(--rule);margin-top:.5rem}
+.fill{height:100%;background:var(--accent);width:0;transition:width .3s ease}
+
+/* ---- type ---- */
+h1{font-size:clamp(2rem,7vw,3.1rem);line-height:1.22;letter-spacing:-.03em;
+  font-weight:800;margin:.2rem 0 .6rem}
+h2{font-size:clamp(1.35rem,4.4vw,1.75rem);line-height:1.15;letter-spacing:-.02em;
+  font-weight:800;margin:0 0 .7rem}
+h3{font-size:1.02rem;font-weight:700;margin:1.3rem 0 .45rem;letter-spacing:-.01em}
+p{margin:0 0 .85rem}
+.eyebrow{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink-soft);margin-bottom:.7rem}
+
+/* ---- the signature: the examiner's margin ---- */
+.margin-strip{border-left:6px solid var(--accent);padding-left:1rem}
+
+.card{background:var(--sheet);border:1px solid var(--rule);
+  padding:1.25rem 1.15rem;margin-bottom:1.1rem;box-shadow:var(--shadow)}
+
+.hl{background:var(--accent);color:var(--accent-ink);
+  padding:.1em .32em;font-weight:800;box-decoration-break:clone;
+  -webkit-box-decoration-break:clone}
+body.dark .hl{font-weight:700}
+h1 .hl,h2 .hl{padding-top:.04em;padding-bottom:.04em}
+
+/* ---- cover ---- */
+.cover{padding:2.2rem 0 1rem}
+.cover-lines{font-size:1.06rem;color:var(--ink-soft);margin-bottom:1.6rem}
+.cover-lines b{color:var(--ink);font-weight:700}
+
+/* ---- story ---- */
+.stamp{display:inline-block;background:var(--accent);color:var(--accent-ink);
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;font-weight:700;
+  text-transform:uppercase;padding:.3rem .55rem;margin-bottom:.9rem}
+.story p{font-size:1.1rem;line-height:1.55;margin-bottom:.75rem}
+.story > p:last-child{color:var(--ink);font-weight:700}
+
+/* ---- stimulus ---- */
+.stimulus{background:var(--sheet);border:1px solid var(--rule);padding:1rem}
+.stimulus svg{width:100%;height:auto;display:block}
+.cap{font-family:var(--mono);font-size:.68rem;line-height:1.5;
+  color:var(--ink-soft);margin-top:.7rem}
+
+/* ---- questions ---- */
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:.8rem;
+  margin-bottom:.7rem;flex-wrap:wrap}
+.marks{font-family:var(--mono);font-size:.64rem;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--ink-soft)}
+.q{font-size:1.08rem;font-weight:700;line-height:1.4;margin-bottom:.95rem}
+.opts{display:flex;flex-direction:column;gap:.5rem}
+.opt{display:flex;gap:.7rem;align-items:flex-start;text-align:left;width:100%;
+  min-height:44px;padding:.75rem .85rem;background:var(--paper);
+  border:1px solid var(--rule);color:var(--ink);font:inherit;line-height:1.45;
+  cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt .key{font-family:var(--mono);font-size:.8rem;font-weight:700;
+  color:var(--ink-soft);flex:0 0 auto;padding-top:.05rem}
+.opt.right{background:var(--good-bg);border-color:var(--good);border-width:2px}
+.opt.right .key{color:var(--good);font-weight:800}
+.opt.right .key::after{content:' \2713'}
+.opt.wrong{background:var(--miss-bg);border-color:var(--miss);border-width:2px}
+.opt.wrong .key{color:var(--miss);font-weight:800}
+.opt.wrong .key::after{content:' \2717'}
+.fb{margin-top:1rem;border:1px solid var(--rule);border-left-width:6px;
+  padding:.85rem .95rem;font-size:.98rem}
+.fb.y{border-color:var(--good);background:var(--good-bg)}
+.fb.n{border-color:var(--miss);background:var(--miss-bg)}
+.fb p{margin:0 0 .6rem}
+.fb p:last-child{margin:0}
+.fb .pick{font-weight:700}
+.verdict{font-family:var(--mono);font-size:.72rem;letter-spacing:.11em;
+  text-transform:uppercase;font-weight:700;display:flex;align-items:center;
+  gap:.4em;margin-bottom:.4rem}
+.verdict .mk{font-family:var(--sans);font-size:1.2em;line-height:1;font-weight:800}
+.verdict.y{color:var(--good)}
+.verdict.n{color:var(--miss)}
+
+/* ---- candidate script ---- */
+.script{font-family:var(--serif);font-size:1.02rem;line-height:1.75;
+  background:var(--sheet);border:1px solid var(--rule);
+  border-left:6px solid var(--accent);padding:1rem 1.05rem}
+.script p{margin:0 0 .7rem} .script p:last-child{margin:0}
+.dims{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 0}
+.dim{font-family:var(--mono);font-size:.62rem;letter-spacing:.09em;
+  text-transform:uppercase;border:1px solid var(--rule);padding:.24rem .45rem;
+  color:var(--ink-soft)}
+
+/* ---- nav ---- */
+.nav{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.4rem 0 2rem}
+button.go{min-height:44px;padding:.8rem 1.5rem;font:inherit;font-weight:700;
+  background:var(--ink);color:var(--paper);border:2px solid var(--ink);
+  cursor:pointer;letter-spacing:-.01em}
+button.go:hover{background:var(--accent);color:var(--accent-ink);
+  border-color:var(--accent)}
+button.go:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--rule)}
+button.ghost:hover{background:transparent;border-color:var(--ink);color:var(--ink)}
+button.go:disabled{opacity:.4;cursor:default}
+
+/* ---- results ---- */
+.score{font-size:clamp(3rem,15vw,5rem);font-weight:800;letter-spacing:-.04em;
+  line-height:1}
+.score small{font-size:.3em;color:var(--ink-soft);font-weight:700;letter-spacing:0}
+.band{display:inline-block;background:var(--accent);color:var(--accent-ink);
+  font-weight:800;padding:.35rem .7rem;margin:.7rem 0 1rem;
+  font-size:1.05rem;letter-spacing:-.01em}
+.recap{border-top:1px solid var(--rule);padding-top:.8rem;margin-top:.4rem}
+.recap div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.35rem 1rem;
+  padding:.45rem 0;border-bottom:1px solid var(--rule);font-size:.94rem}
+.recap span:last-child{font-family:var(--mono);font-size:.7rem;
+  letter-spacing:.08em;text-transform:uppercase;flex:0 0 auto;padding-top:.2rem}
+
+/* ---- mode toggle ---- */
+#mode{position:fixed;right:.9rem;bottom:.9rem;z-index:60;min-height:44px;
+  display:inline-flex;align-items:center;gap:.45em;padding:.55rem .8rem;
+  background:var(--sheet);color:var(--ink);border:1px solid var(--rule);
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;font-weight:700;
+  text-transform:uppercase;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.16)}
+#mode:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#mode svg{width:14px;height:14px;display:block}
+@media print{#mode{display:none}}
+
+/* ---- tappable reveal panels ---- */
+.reveal{display:flex;flex-direction:column;gap:.5rem;margin-top:.9rem}
+.rv{border:1px solid var(--rule);background:var(--paper)}
+.rv-top{display:flex;gap:.7rem;align-items:center;width:100%;min-height:44px;
+  padding:.75rem .85rem;background:none;border:0;color:var(--ink);font:inherit;
+  font-weight:700;text-align:left;cursor:pointer;line-height:1.35}
+.rv-top:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.rv-num{font-family:var(--mono);font-size:.7rem;font-weight:700;color:var(--ink-soft);
+  border:1px solid var(--rule);padding:.18rem .4rem;flex:0 0 auto}
+.rv-sign{margin-left:auto;font-family:var(--mono);font-size:1rem;color:var(--ink-soft);flex:0 0 auto}
+.rv.open{border-color:var(--ink)}
+.rv.open .rv-num{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.rv-body{padding:0 .85rem .85rem;font-size:.97rem}
+.rv-body p{margin:.2rem 0 .55rem}
+.rv-body p:last-child{margin-bottom:0}
+.eg{font-family:var(--serif);font-size:.99rem;line-height:1.62;background:var(--paper);
+  border:1px solid var(--rule);border-left-width:5px;padding:.6rem .75rem;margin:.6rem 0 0}
+.eg b{font-family:var(--sans);font-size:.63rem;letter-spacing:.1em;font-weight:700;
+  text-transform:uppercase;display:block;margin:0 0 .35rem;line-height:1.3;
+  color:var(--ink-soft)}
+.eg.no{border-color:var(--miss);background:var(--miss-bg)}
+.eg.no b{color:var(--miss)}
+.eg.yes{border-color:var(--good);background:var(--good-bg)}
+.eg.yes b{color:var(--good)}
+.done-note{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-soft);margin-top:.9rem}
+
+/* ---- the rubric ladder ---- */
+.lad{display:flex;flex-direction:column;gap:.35rem;margin-top:.9rem}
+.lv-top{display:flex;flex-wrap:wrap;gap:.6rem;align-items:baseline;width:100%;min-height:44px;
+  padding:.6rem .75rem;background:var(--paper);border:1px solid var(--rule);
+  color:var(--ink);font:inherit;text-align:left;cursor:pointer;line-height:1.35}
+.lv-top:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.lv-name{font-weight:800;flex:0 0 4.6rem}
+.lv-mark{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);flex:0 0 auto}
+.lv-gist{font-size:.9rem;color:var(--ink-soft);flex:1 1 100%}
+.lv.open .lv-top{border-color:var(--ink);background:var(--sheet)}
+.lv-body{border:1px solid var(--ink);border-top:0;padding:.7rem .75rem;font-size:.93rem}
+.lv-body dl{margin:0}
+.lv-body dt{font-family:var(--mono);font-size:.63rem;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--ink-soft);margin-top:.5rem}
+.lv-body dt:first-child{margin-top:0}
+.lv-body dd{margin:.1rem 0 0}
+.step-note{border-left:6px solid var(--accent);padding:.6rem 0 .6rem .9rem;
+  margin-top:1rem;font-size:.95rem}
+
+@media (max-width:400px){ .lv-name{flex:0 0 4rem} }
+
+/* ---- pop-up ---- */
+.modal-back{position:fixed;inset:0;background:rgba(10,9,7,.72);z-index:80;
+  display:flex;align-items:center;justify-content:center;padding:1rem}
+.modal{background:var(--sheet);border:1px solid var(--rule);border-left:6px solid var(--accent);
+  max-width:33rem;width:100%;max-height:86vh;overflow:auto;padding:1.35rem 1.2rem;
+  box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.modal h3{margin:0 0 .3rem;font-size:1.25rem;letter-spacing:-.02em}
+.modal .eyebrow{margin-bottom:.55rem}
+.modal .pt{margin:0 0 .9rem;padding-left:1rem;border-left:2px solid var(--rule)}
+.modal .pt b{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--ink-soft);margin-bottom:.18rem}
+.modal-close{min-height:44px;width:100%;margin-top:.4rem;padding:.8rem 1.2rem;font:inherit;
+  font-weight:700;background:var(--ink);color:var(--paper);border:2px solid var(--ink);cursor:pointer}
+.modal-close:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+
+.hidden{display:none !important}
+
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:.9rem .8rem 0}
+  .card{padding:1rem .85rem}
+  .story p{font-size:1.04rem}
+  .nav{flex-direction:column}
+  .nav button{flex:1 1 100%;width:100%}
+  .nav button.ghost{order:2}
+  .nav button:not(.ghost){order:1}
+}
+@media (max-width:400px){
+  body{font-size:15.5px}
+  .q{font-size:1.02rem}
+  .opt{padding:.7rem .7rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<button id="mode" type="button" aria-label="Switch colour mode">
+  <span id="mode-icon"></span><span id="mode-label"></span>
+</button>
+
+<div class="bar hidden" id="bar"><div class="wrap" style="padding-top:0">
+  <div class="bar-row"><span>Discursive essay</span><span id="step">Step 1</span></div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+</div></div>
+
+<div class="wrap"><div id="stage"></div></div>
+
+<script>
+/* ============================================================
+   Kula Revise. Skill Lab: discursive essay, IEB Paper 1 Section A.
+   Standalone. No LMS embed helper, because this file is not
+   sequenced inside a unit.
+   ============================================================ */
+(function(){
+"use strict";
+
+/* ---------- theme. stored choice wins, then the device, then light ---------- */
+var K="kula-mode";
+var SUN="<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><circle cx='12' cy='12' r='4.2'/><path d='M12 1.8v2M12 20.2v2M3.8 12h-2M22.2 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M18.4 5.6l1.4-1.4M4.2 19.8l1.4-1.4'/></svg>";
+var MOON="<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z'/></svg>";
+function paintMode(){
+  var dark=document.body.classList.contains("dark");
+  var i=document.getElementById("mode-icon"),l=document.getElementById("mode-label");
+  if(i) i.innerHTML=dark?SUN:MOON;
+  if(l) l.textContent=dark?"Light":"Dark";
+  var b=document.getElementById("mode");
+  if(b) b.setAttribute("aria-label", dark?"Switch to light mode":"Switch to dark mode");
+}
+(function bootMode(){
+  var stored=null;
+  try{ stored=localStorage.getItem(K); }catch(e){}
+  if(stored==="dark"){ document.body.classList.add("dark"); }
+  else if(stored==="light"){ /* the learner chose light. the device does not override it. */ }
+  else if(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches){
+    document.body.classList.add("dark");
+  }
+})();
+document.getElementById("mode").addEventListener("click",function(){
+  var dark=document.body.classList.toggle("dark");
+  try{ localStorage.setItem(K, dark?"dark":"light"); }catch(e){}
+  paintMode();
+});
+paintMode();
+
+/* The planning grid, drawn for Kula Revise. */
+var PLANGRID='<svg viewBox="0 0 400 268" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A planning grid. The statement sits across the top. Below it two columns, one for facts that support the statement and one for facts that challenge it. A note underneath says to argue the column you can fill with more detail.">'+
+'<rect x="0" y="0" width="400" height="268" fill="var(--paper)"/>'+
+'<rect x="14" y="12" width="372" height="40" fill="var(--accent)"/>'+
+'<text x="26" y="30" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="var(--accent-ink)">THE STATEMENT YOU WERE GIVEN</text>'+
+'<text x="26" y="45" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="var(--accent-ink)">underline the words that set the limits</text>'+
+'<rect x="14" y="66" width="182" height="158" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.6"/>'+
+'<rect x="204" y="66" width="182" height="158" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.6"/>'+
+'<rect x="14" y="66" width="182" height="44" fill="var(--rule)"/>'+
+'<rect x="204" y="66" width="182" height="44" fill="var(--rule)"/>'+
+'<g font-family="ui-monospace,Menlo,monospace" font-size="13" font-weight="700" fill="var(--ink)">'+
+'<text x="26" y="86">FACTS THAT</text><text x="26" y="102">SUPPORT IT</text>'+
+'<text x="216" y="86">FACTS THAT</text><text x="216" y="102">CHALLENGE IT</text></g>'+
+'<g stroke="var(--rule)" stroke-width="1">'+
+'<path d="M26 134 H184"/><path d="M26 158 H184"/><path d="M26 182 H184"/><path d="M26 206 H184"/>'+
+'<path d="M216 134 H374"/><path d="M216 158 H374"/><path d="M216 182 H374"/><path d="M216 206 H374"/></g>'+
+'<text x="14" y="246" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="var(--ink)">Argue the column you can fill with more detail.</text>'+
+'<text x="14" y="261" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="var(--ink-soft)">The thinner column becomes your counter-argument.</text>'+
+'</svg>';
+
+/* The IEB generic rubric for the discursive essay, summarised in our own words.
+   Seventy marks, marked as a whole by level across five things. */
+var LEVELS=[
+ {n:"Level 7+",m:"63 to 70",g:"As complete as a Grade 12 can write in an exam room",
+  k:"Argument set out in the introduction, held through the body, closed in the conclusion. No new ideas at the end.",
+  e:"Accurate, relevant evidence for every claim. No gaps, no padding, no repetition.",
+  s:"Formal, fluent and accurate. Often a pleasure to read.",
+  t:"Clear introduction, body and conclusion.",
+  i:"The question answered from the first line to the last. Very small slips do not stop you reaching the top."},
+ {n:"Level 7",m:"56 to 62",g:"A really good essay, a little short of the top",
+  k:"Argument held across introduction, body and conclusion. Clear grasp of the period and the question.",
+  e:"Knows the work very well. Relevant, accurate evidence throughout.",
+  s:"Formal, fluent and accurate.",
+  t:"Clear introduction, body and conclusion.",
+  i:"Well understood and well supported, but without the depth of the level above."},
+ {n:"Level 6",m:"49 to 55",g:"Good work, but drifting into retelling",
+  k:"May be rather narrative, with the focus unclear at times. Minor lapses, or parts of the question left out.",
+  e:"Has clearly learnt the work. Some omissions, or evidence not fully tied to the question.",
+  s:"Generally formal, fluent and accurate.",
+  t:"Clear introduction, body and conclusion.",
+  i:"Knows the period, but has struggled to link that knowledge to this question."},
+ {n:"Level 5",m:"42 to 48",g:"Retelling, with the link added at the end",
+  k:"Focus tagged on without depth. Or one part of the question done thoroughly and the rest done thinly.",
+  e:"Accurate and relevant, but with important gaps, thin explanation, or repetition.",
+  s:"Generally formal, fluent and accurate.",
+  t:"Introduction, body and conclusion present, but the structure may not be clear.",
+  i:"Generally answers the question. Narrative, with some attempt to tag focus on."},
+ {n:"Level 4",m:"35 to 41",g:"Focus comes and goes",
+  k:"Focus unclear or intermittent. Or one part answered and the rest almost ignored.",
+  e:"Some accurate evidence, important omissions, some padding and repetition.",
+  s:"Legible and largely fluent. Perhaps some informal or inaccurate language.",
+  t:"An attempt at introduction, body and conclusion, with structural problems.",
+  i:"Some understanding, too many gaps, thin focus. Largely narrative."},
+ {n:"Level 3",m:"28 to 34",g:"Barely any attempt to focus",
+  k:"Little attempt to focus, not even tagged on. Or one part treated superficially and the rest ignored.",
+  e:"A little accurate evidence, many important omissions, much repetition.",
+  s:"Weak and hard to read. Quite informal.",
+  t:"A weak attempt at structure, with many problems.",
+  i:"Does not really understand the question. Argument very shallow. Very narrative."},
+ {n:"Level 2",m:"21 to 27",g:"Occasional glimpses of the question",
+  k:"Little attempt to focus. Perhaps the occasional glimpse of implied focus.",
+  e:"A scattering of accurate evidence with huge gaps.",
+  s:"Quite weak and very hard to read. Largely informal.",
+  t:"Little or no formal structure.",
+  i:"Struggles with cause and effect and with applying what was learnt. Entirely narrative."},
+ {n:"Level 1",m:"11 to 20",g:"Argument absent",
+  k:"Perhaps some very vague implied focus. No argument.",
+  e:"Very little relevant evidence.",
+  s:"Weak.",
+  t:"Little structure.",
+  i:"Little historical understanding, or almost no attempt to learn the work or read the question."},
+ {n:"Level 1 minus",m:"0 to 10",g:"Nothing the marker can reward",
+  k:"No argument.",
+  e:"No relevant evidence. Glimpses only.",
+  s:"Very weak and difficult to read.",
+  t:"No structure.",
+  i:"No historical understanding shown, or no attempt made."}
+];
+
+var FLOW=[
+
+{type:"cover"},
+
+{type:"story", stamp:"Moscow &middot; February 1946", lines:[
+ "George Kennan sat in the American embassy in Moscow and sent Washington a very long telegram.",
+ "He did more than list what the Soviet Union had done.",
+ "He took a position on what it meant, and he argued that position from evidence.",
+ "Thirteen months later Truman announced the policy that became containment.",
+ "Section A asks you to <span class='hl'>take a position and hold it</span> to the end."
+]},
+
+{type:"question", tag:"Stand", marks:"Practice", scored:true,
+ q:"Four candidates open the same essay. Which one takes a stand?",
+ opts:[
+  "The Soviet Union bears the greater responsibility, though American decisions deepened the tension",
+  "There were many causes of Cold War tension in Europe, and historians still disagree about them",
+  "This essay will look at Soviet actions and American actions in Europe between 1945 and 1961",
+  "Cold War tension in Europe was a complicated matter with causes on both sides"
+ ], correct:0,
+ why:[
+  "Yes. You said which side you are on, and you flagged the other side without giving in to it.",
+  "True, and it commits to nothing. The marker still cannot tell what you are going to argue.",
+  "You announced a plan instead of taking a position, and the marker cannot mark a plan.",
+  "Complicated is not a position. You have spent a sentence and told the marker nothing."
+ ],
+ expl:"Name your side in the first paragraph. A balanced position is allowed, but only if you argue for the balance. Refusing to choose is not the same as arguing that both sides mattered."},
+
+{type:"note", eyebrow:"What Section A asks for", h2:"An argument, not an account",
+ html:"<p>Seventy marks. About 800 to 900 words. One question chosen from three. No sources.</p>"+
+ "<p>You take a position in the introduction, hold it through every paragraph, and close on it. Everything you know is there to support that position.</p>"+
+ "<p>The commonest way this goes wrong is <span class='hl'>retelling the story instead of arguing</span>. The rubric has a word for it, narrative, and it caps you well below where your knowledge could have taken you.</p>"+
+ "<p>Formal writing throughout. Third person, so no I, no in my opinion. No shortened forms, so write cannot rather than can't.</p>"},
+
+{type:"stimulus"},
+
+{type:"question", tag:"Stand", marks:"Practice", scored:true,
+ q:"The question says assess the validity of this statement. What is it asking you to do?",
+ opts:[
+  "Decide how far the statement holds, and argue for the answer you reach",
+  "Explain everything you know about Cold War tension in Europe after 1945",
+  "Give the arguments on both sides and leave the reader to decide",
+  "Show that the statement is correct, since it was printed in the paper"
+ ], correct:0,
+ why:[
+  "Yes. How far it holds is the question, and your answer to that is your argument.",
+  "That is the narrative trap. Everything you know is not an answer to anything.",
+  "Setting out both sides is your job. Refusing to land is where your marks stop.",
+  "A statement in the paper is there to be tested. You may argue it is wrong."
+ ],
+ expl:"Assess, discuss, critically analyse and to what extent all ask the same underlying thing. Decide how far the claim holds, then argue for the answer you reached."},
+
+{type:"question", tag:"Evidence", marks:"Practice", scored:true,
+ q:"The question sets the period 1945 to 1961. What does that date range do to your evidence?",
+ opts:[
+  "It rules out anything outside it, however well you know that material",
+  "It is a rough guide, so material from the 1970s is fine if it helps",
+  "It tells you to start in 1945 and end in 1961 and cover every year",
+  "It applies to the body of the essay but not to the introduction"
+ ], correct:0,
+ why:[
+  "Yes. Evidence outside the window earns you nothing, no matter how accurate it is.",
+  "The window is not a suggestion. Your material from the 1970s answers a different question.",
+  "You do not need every year. You need the years that carry your argument.",
+  "The window applies everywhere. A stray decade in the introduction still costs you."
+ ],
+ expl:"The dates in the question are a fence around your evidence. Brief context from just before the window is fine. A long detour outside it reads as material you wanted to use rather than material the question needed."},
+
+{type:"reveal", eyebrow:"Before you write a word", h2:"Plan your essay",
+ lead:"Tap each one.",
+ items:[
+  {t:"Mark the words that set the limits",
+   b:"<p>Underline the command, the claim and the dates.</p>"+
+     "<p>Everything you write has to sit inside those three.</p>"},
+  {t:"Fill both columns with facts",
+   b:"<p>One column for facts that support the statement. One for facts that challenge it.</p>"+
+     "<p>Names, dates, places. Not topic headings.</p>"},
+  {t:"Argue the fuller column",
+   b:"<p>Whichever column you filled with more detail is the side you can prove.</p>"+
+     "<p>The thinner column is not wasted. It becomes your counter-argument.</p>"}
+ ],
+ close:"There is no right side. You are marked on how well you argue the side you chose."},
+
+{type:"grid"},
+
+{type:"question", tag:"Evidence", marks:"Practice", scored:true,
+ q:"You fill both columns. The challenge column has far more detail. What do you do?",
+ opts:[
+  "Argue against the statement, and use the thinner column as your counter-argument",
+  "Argue for the statement anyway, since the printed claim is likely to be right",
+  "Split the essay evenly so that both columns get the same number of paragraphs",
+  "Pick whichever side you personally believe and find more evidence later"
+ ], correct:0,
+ why:[
+  "Yes. Go where your evidence actually is. That is what you can prove.",
+  "The printed claim carries no authority. You are invited to test it.",
+  "Split it evenly and you produce an essay with no position. That is the level 5 trap.",
+  "There is no time to find more evidence in an exam. Argue what you already have."
+ ],
+ expl:"Choose the side you can support, not the side you like. The rubric rewards an argument carried by evidence, and it cannot reward a position you could not fill a column for."},
+
+{type:"ladder"},
+
+{type:"question", tag:"Focus", marks:"Practice", scored:true,
+ q:"Your history is accurate and detailed, but you tell the story rather than argue. Where does the rubric put you?",
+ opts:[
+  "Around level 6 or 5, because narrative caps you however much you know",
+  "Around level 7, because accurate detailed evidence is what carries the marks",
+  "Around level 3, because a narrative essay counts as not answering at all",
+  "It depends on length, since a longer narrative covers more of the question"
+ ], correct:0,
+ why:[
+  "Yes. You saw it in the ladder. Narrative is named at level 6 and again at level 5.",
+  "Your evidence alone does not reach level 7. The argument has to be there too.",
+  "Not that low. Your accurate evidence still earns, it simply cannot reach the top.",
+  "Length changes nothing here. Your longer story is still a story."
+ ],
+ expl:"Narrative is the word the rubric uses for retelling. Learn the work perfectly and write it as a story, and you land in the sixties with knowledge that could have earned far more."},
+
+{type:"reveal", eyebrow:"Building a paragraph", h2:"Point, Explain, Evidence, Link",
+ lead:"One paragraph, four moves. Tap each one to see it done badly and then properly.",
+ items:[
+  {t:"Point",
+   b:"<p>Open with the claim this paragraph will prove. One sentence, and it has to be part of your argument.</p>"+
+     "<div class='eg no'><b>&#10007; Weak</b>The Berlin Blockade was an important event in the Cold War.</div>"+
+     "<div class='eg yes'><b>&#10003; Strong</b>Stalin&rsquo;s handling of Berlin in 1948 shows a government choosing pressure over negotiation.</div>"+
+     "<p>The weak one names a topic. It does not claim anything, so nothing can follow from it.</p>"},
+  {t:"Explain",
+   b:"<p>Say why that claim follows. This is the reasoning, and it is the move most candidates skip.</p>"+
+     "<div class='eg no'><b>&#10007; Weak</b>This was very significant and clearly shows Soviet responsibility.</div>"+
+     "<div class='eg yes'><b>&#10003; Strong</b>A government that reaches for pressure first turns a disagreement into a confrontation.</div>"+
+     "<p>The weak one asserts. Significant and clearly are doing the work that your reasoning should do.</p>"},
+  {t:"Evidence",
+   b:"<p>Name the facts that carry the claim. Dates, people, places, decisions.</p>"+
+     "<div class='eg no'><b>&#10007; Weak</b>There were many problems in Berlin and the Soviets caused a lot of tension there.</div>"+
+     "<div class='eg yes'><b>&#10003; Strong</b>He closed the road and rail routes into West Berlin in June 1948 rather than negotiate over the new currency.</div>"+
+     "<p>The weak one has no date, no decision and no name. There is nothing in it a marker can check.</p>"},
+  {t:"Link",
+   b:"<p>Link this paragraph back to the question you were asked, and change how you word it every time.</p>"+
+     "<div class='eg no'><b>&#10007; Weak</b>This shows that the Soviet Union bears the greater responsibility.</div>"+
+     "<div class='eg yes'><b>&#10003; Strong</b>Blockade did more than raise tension. It produced the Western alliance the Soviet Union most wanted to prevent.</div>"+
+     "<p>The weak one is the sentence you will be tempted to repeat in every paragraph. Write it six times and the marker sees the formula.</p>"}
+ ],
+ close:"Read the four strong ones in order and you have a finished paragraph. That is all PEEL is."},
+
+{type:"question", tag:"Focus", marks:"Practice", scored:true,
+ q:"A candidate ends all six paragraphs with the same sentence linking back to the question. What happens?",
+ opts:[
+  "The marker sees a formula rather than thinking, because the words never change",
+  "Nothing at all, because linking every paragraph back to the question is what is wanted",
+  "The essay drops to level 1, because repetition is treated as having no argument",
+  "The final paragraphs are ignored and only the first two are marked"
+ ], correct:0,
+ why:[
+  "Yes. Linking each paragraph to the question is right. Repeating one formula is what costs you.",
+  "Linking every paragraph to the question is wanted. Your identical sentence six times is a habit rather than an argument.",
+  "Far too harsh. Your evidence still earns, and your focus is what suffers.",
+  "Markers read your whole essay. Nothing gets skipped."
+ ],
+ expl:"You are meant to link every paragraph to the question, so do not stop doing it. Change the wording each time so it reads as thinking rather than as a rule you applied. Markers call the repeated version forced focus."},
+
+{type:"question", tag:"Focus", marks:"Practice", scored:true,
+ q:"A paragraph gives six accurate facts about the Berlin Blockade and never mentions the question. What is missing?",
+ opts:[
+  "A sentence saying what those six facts prove about the question",
+  "More evidence, since six facts is rather thin for a paragraph here",
+  "A quotation from a historian to give the facts some authority",
+  "A date range, since the paragraph does not say which years it covers"
+ ], correct:0,
+ why:[
+  "Yes. You saw that the facts are fine and nothing tells the marker what they prove.",
+  "Six facts is plenty. Not one of them is doing any work for you.",
+  "Section A gives you no sources and expects none. Historians are optional.",
+  "Dates would help you, and they would still leave the paragraph unlinked."
+ ],
+ expl:"Every fact has to be told what it proves. Leave the marker to link the fact to your claim themselves and you lose the marks for it. Markers have a name for this fault. They call it implied focus."},
+
+{type:"question", tag:"Counter", marks:"Practice", scored:true,
+ q:"Where does the counter-argument belong in a discursive essay?",
+ opts:[
+  "Named in the introduction, argued in the body, answered by the end",
+  "In a single paragraph near the end, once your own case is complete",
+  "Left out, since raising the other side weakens the position you took",
+  "In the conclusion only, as the last thing the marker reads"
+ ], correct:0,
+ why:[
+  "Yes. It runs through your essay rather than sitting in one place.",
+  "Put it there and your counter reads as an afterthought rather than as engagement.",
+  "Leaving it out is what weakens you. An untested position is not an argument.",
+  "New material in your conclusion is a fault in its own right."
+ ],
+ expl:"Signal the other side in your opening position, deal with it properly in the body, and answer it at the close. A counter-argument you only mention is one the marker can see you avoided."},
+
+{type:"question", tag:"Stand", marks:"Practice", scored:true,
+ q:"Which of these belongs in your conclusion?",
+ opts:[
+  "Your position again, drawn from what you argued, with nothing new added",
+  "Your strongest piece of evidence, saved deliberately for the final paragraph",
+  "A fresh point that the body did not have room to cover properly",
+  "An admission that the question is too complex to answer in 900 words"
+ ], correct:0,
+ why:[
+  "Yes. Your conclusion closes the argument. It does not open anything.",
+  "Save nothing. Evidence you held back is evidence that never did any work.",
+  "New material in your conclusion is named as a fault in the rubric.",
+  "That withdraws your position on the last line, after arguing it for 900 words."
+ ],
+ expl:"Come back to the position you took and show that the body earned it. Introduce anything new here and you have raised a claim you left yourself no room to prove."},
+
+{type:"mtaIntro"},
+
+{type:"mta", id:"A",
+ script:"<p>The Berlin Blockade began in June 1948 when Stalin closed the road and rail routes into West Berlin. The Western powers responded with an airlift that flew in coal and food for eleven months. At its peak a plane landed every few minutes. Stalin lifted the blockade in May 1949. NATO was formed in April 1949 and the Federal Republic of Germany was established later that year.</p>",
+ q:"What will the marker do with this paragraph?",
+ opts:[
+  "Reward the facts, and notice that you never said what they prove",
+  "Reward it highly, because the facts are accurate, detailed and correctly ordered",
+  "Reward almost nothing, because the facts are wrong or outside the period"
+ ], correct:0,
+ why:[
+  "Yes. You saw that every fact is right and none is told what to prove.",
+  "Accurate is not the same as focused. See if you can find the sentence that answers the question.",
+  "Look again. You will find the dates and events correct, so that is not the problem."
+ ],
+ expl:"This is what the rubric means by narrative. You have shown the marker that you learnt the work, and you have left them to guess what it argues."},
+
+{type:"mta", id:"B",
+ script:"<p>The Berlin Blockade began in June 1948 when Stalin closed the routes into West Berlin. The Western powers flew in supplies for eleven months until he lifted it in May 1949. This shows that the Soviet Union bears the greater responsibility for Cold War tension in Europe. The formation of NATO in April 1949 brought the Western powers into a military alliance. This shows that the Soviet Union bears the greater responsibility for Cold War tension in Europe.</p>",
+ q:"What will the marker do with this paragraph?",
+ opts:[
+  "See a formula rather than an argument, because one sentence appears twice",
+  "Reward it well, because every piece of evidence is linked back to the question",
+  "Reward almost nothing, because there is no attempt to answer the question"
+ ], correct:0,
+ why:[
+  "Yes. You spotted the same sentence twice. That is the fault the rubric names.",
+  "It does link each paragraph to the question, and it does so by repeating one sentence. You can see the formula, and so can the marker.",
+  "There is an attempt. You are marking down the quality of it, not its absence."
+ ],
+ expl:"This candidate knew each paragraph had to link back to the question and reached for the same words every time. Vary your wording and the same evidence reads as argument rather than as a habit."},
+
+{type:"mta", id:"C",
+ script:"<p>Stalin closed the routes into West Berlin in June 1948. That decision turned a quarrel over currency into a confrontation the West could not ignore. He had the option of negotiating over the new Deutsche Mark and chose pressure instead. The eleven-month airlift that followed cost the West heavily and left Soviet policy looking like coercion to governments that had been undecided. Within a year those governments had signed the North Atlantic Treaty. Blockade did not merely raise tension, it produced the alliance the Soviet Union most wanted to prevent.</p>",
+ q:"What will the marker do with this paragraph?",
+ opts:[
+  "Reward it highly, because each fact is tied to the claim",
+  "Reward it moderately, because the argument is clear but the evidence is rather thin",
+  "Reward it moderately, because the evidence is good but never linked to the claim"
+ ], correct:0,
+ why:[
+  "Yes. You saw every fact arrive already doing a job for the argument.",
+  "Count them: a date, a decision, a currency, an airlift, a treaty. You have plenty.",
+  "Read it again. You will find each fact linked to the argument inside the sentences, not at the end."
+ ],
+ expl:"Notice there is no closing formula. Each fact is linked to the argument inside the sentence that carries it, which is why it reads as thinking. Write this way and the marker never has to guess what your evidence is for."},
+
+{type:"results"}
+];
+
+
+/* The IEB generic rubric for extended writing, summarised in our own words.
+   Marked as a whole, out of thirty, by level. No dimension has its own score. */
+var LEVELS=[
+ {n:"Level 7+",m:"27 to 30",g:"The best answer you could write in an exam room",
+  k:"Excellent knowledge. Every sub-question answered fully.",
+  e:"Outstanding choice of facts.",
+  s:"Significance shown very well.",
+  i:"Very small slips do not stop you reaching the top."},
+ {n:"Level 7",m:"24 to 26",g:"Very good, with a few gaps",
+  k:"Very good knowledge. Every sub-question answered very well.",
+  e:"Very good choice of facts.",
+  s:"Significance shown well.",
+  i:"Minor errors and a few gaps, but a very good answer."},
+ {n:"Level 6",m:"21 to 23",g:"Adequate, some gaps and some errors",
+  k:"Good knowledge. Sub-questions largely answered.",
+  e:"Mostly correct facts.",
+  s:"Significance shown clearly.",
+  i:"An adequate answer with some gaps."},
+ {n:"Level 5",m:"18 to 20",g:"Answers the question but short on detail",
+  k:"Solid knowledge. Sub-questions not answered well.",
+  e:"Correct facts, with gaps and things left out.",
+  s:"Significance understood, with lapses.",
+  i:"Tends to be vague. Short on specific detail."},
+ {n:"Level 4",m:"15 to 17",g:"Generally vague, repetition showing",
+  k:"Fair knowledge. Sub-questions not answered fully.",
+  e:"Some correct facts, with gaps.",
+  s:"Significance shown, with important omissions.",
+  i:"A generally vague answer. Repetition is visible."},
+ {n:"Level 3",m:"12 to 14",g:"Glimpses of evidence, same points repeated",
+  k:"Some knowledge. Sub-questions poorly answered.",
+  e:"Flawed facts, with errors and significant gaps.",
+  s:"Significance shown only in a limited way.",
+  i:"Shows glimpses. Repeats the same points."},
+ {n:"Level 2",m:"9 to 11",g:"Very little specific detail, major flaws",
+  k:"Limited knowledge. Sub-questions barely answered.",
+  e:"Limited facts, or serious errors.",
+  s:"Significance barely understood.",
+  i:"Very repetitive, with major flaws."},
+ {n:"Level 1",m:"0 to 8",g:"Reads as off-topic, or nearly empty of fact",
+  k:"Little or no knowledge. Sub-questions not answered.",
+  e:"Facts severely limited, or simply wrong.",
+  s:"Significance not understood.",
+  i:"An incomplete answer with little or no factual content."}
+];
+
+
+/* Three things to take into the exam, shown on request rather than
+   added to the bottom of a screen the learner has already scrolled. */
+function openCarry(){
+  var back=el('<div class="modal-back"></div>');
+  var m=el('<div class="modal" role="dialog" aria-modal="true" aria-label="Three things to carry into the exam"></div>');
+  m.innerHTML='<div class="eyebrow">Take these with you</div>'+
+    '<h3>Carry these three into the exam</h3>'+
+    '<div class="pt"><b>One</b>Take a position in the first paragraph and hold it to the last. Balanced is allowed. Undecided is not.</div>'+
+    '<div class="pt"><b>Two</b>Every fact must be told what it proves. Facts left to speak for themselves are narrative.</div>'+
+    '<div class="pt"><b>Three</b>Link every paragraph back to the question, and change the wording each time.</div>';
+  var close=el('<button class="modal-close" type="button">Close</button>');
+  function shut(){
+    document.removeEventListener("keydown",onKey);
+    if(back.parentNode) back.parentNode.removeChild(back);
+    var c=document.querySelector(".results-finish"); if(c) c.focus();
+  }
+  function onKey(e){ if(e.key==="Escape") shut(); }
+  close.addEventListener("click",shut);
+  back.addEventListener("click",function(e){ if(e.target===back) shut(); });
+  document.addEventListener("keydown",onKey);
+  m.appendChild(close); back.appendChild(m);
+  document.body.appendChild(back);
+  close.focus();
+}
+
+/* ---------- engine ---------- */
+var stage=document.getElementById("stage"),
+    bar=document.getElementById("bar"),
+    stepEl=document.getElementById("step"),
+    fillEl=document.getElementById("fill");
+var i=0, answered={}, log=[];
+var scoredTotal=FLOW.filter(function(s){return s.type==="question"&&s.scored;}).length
+                +FLOW.filter(function(s){return s.type==="mta";}).length;
+
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML;}
+
+/* Options are shuffled so the answer is never in a habitual place.
+   The permutation is cached per screen, so Back and Continue show the
+   same order the learner already read. */
+var perms={};
+function perm(idx,n){
+  if(perms[idx]) return perms[idx];
+  var a=[],k;
+  for(k=0;k<n;k++) a.push(k);
+  for(k=n-1;k>0;k--){
+    var j=Math.floor(Math.random()*(k+1)), t=a[k]; a[k]=a[j]; a[j]=t;
+  }
+  perms[idx]=a; return a;
+}
+/* {optN} names an option by the order it was written, and prints the
+   letter it actually landed on after the shuffle. */
+function label(txt,order,keys){
+  return txt.replace(/\{opt(\d+)\}/g,function(m,n,at){
+    var pos=order.indexOf(parseInt(n,10));
+    if(pos<0) return "that option";
+    /* a reference that opens a sentence needs a capital */
+    var before=txt.slice(0,at).replace(/<[^>]*>/g,"");
+    var head=/(^|[.!?])\s*$/.test(before);
+    return (head?"Option ":"option ")+keys[pos];
+  });
+}
+function el(h){var d=document.createElement("div");d.innerHTML=h;return d.firstElementChild;}
+
+function chrome(){
+  var showBar=(FLOW[i].type!=="cover"&&FLOW[i].type!=="results");
+  bar.classList.toggle("hidden",!showBar);
+  stepEl.textContent="Step "+i+" of "+(FLOW.length-2);
+  fillEl.style.width=Math.round((i/(FLOW.length-1))*100)+"%";
+}
+
+function nav(backOK,label,fn){
+  var n=el('<div class="nav"></div>');
+  if(backOK){
+    var b=el('<button class="go ghost" type="button">Back</button>');
+    b.addEventListener("click",function(){i--;render();});
+    n.appendChild(b);
+  }
+  var g=el('<button class="go" type="button">'+label+'</button>');
+  g.addEventListener("click",fn);
+  n.appendChild(g);
+  return n;
+}
+
+function render(){
+  var s=FLOW[i]; stage.innerHTML=""; chrome(); window.scrollTo(0,0);
+
+  if(s.type==="cover"){
+    var c=el('<div class="cover"></div>');
+    c.innerHTML='<div class="eyebrow">Kula Revise &middot; Grade 12 History &middot; IEB</div>'+
+      '<h1>Arguing the<br><span class="hl">discursive essay</span></h1>'+
+      '<div class="cover-lines"><b>Paper 1, Section A.</b> Seventy marks, about 900 words, '+
+      'no sources. A position taken in the first paragraph and held to the last.<br><br>'+
+      'You will judge three body paragraphs and decide which one actually argues.</div>';
+    c.appendChild(nav(false,"Start",function(){i++;render();}));
+    stage.appendChild(c);
+    return;
+  }
+
+  if(s.type==="story"){
+    var d=el('<div class="card story margin-strip"></div>');
+    d.innerHTML='<span class="stamp">'+s.stamp+'</span>'+
+      s.lines.map(function(l){return "<p>"+l+"</p>";}).join("");
+    stage.appendChild(d);
+    stage.appendChild(nav(true,"Continue",function(){i++;render();}));
+    return;
+  }
+
+  if(s.type==="note"){
+    var d2=el('<div class="card"></div>');
+    d2.innerHTML='<div class="eyebrow">'+s.eyebrow+'</div><h2>'+s.h2+'</h2>'+s.html;
+    stage.appendChild(d2);
+    stage.appendChild(nav(true,"Continue",function(){i++;render();}));
+    return;
+  }
+
+  if(s.type==="stimulus"){
+    var d3=el('<div class="card"></div>');
+    d3.innerHTML='<div class="eyebrow">The question you are working from</div>'+
+      '<h2>One question, chosen from three</h2>'+
+      '<p>The statement, the command and the dates below are ours. They follow the IEB '+
+      'Paper 1 Section A pattern and are not taken from a past paper.</p>'+
+      '<div class="stimulus" style="border-left:6px solid var(--accent)">'+
+      '<p style="font-weight:700;margin-bottom:.5rem">QUESTION 1</p>'+
+      '<p style="font-family:var(--serif);font-size:1.06rem;margin-bottom:.6rem">'+
+      '&ldquo;The Soviet Union bears the greater responsibility for Cold War tension in Europe.&rdquo;</p>'+
+      '<p style="font-family:var(--serif);font-size:1.06rem;margin:0">'+
+      'Assess the validity of this statement for the period 1945 to 1961.</p>'+
+      '<div class="cap">Written for Kula Revise to the IEB Section A pattern. Seventy marks. About 800 to 900 words.</div></div>'+
+      '<p style="margin-top:1rem">Three things in it set your limits. The command is '+
+      '<span class="hl">assess the validity</span>. The claim is that the Soviet Union is more to blame. '+
+      'The window is 1945 to 1961.</p>'+
+      '<p>Keep it in front of you. Everything that follows is about how you would answer it.</p>';
+    stage.appendChild(d3);
+    stage.appendChild(nav(true,"Continue",function(){i++;render();}));
+    return;
+  }
+
+
+  if(s.type==="reveal"){
+    var rv=el('<div class="card"></div>');
+    rv.innerHTML='<div class="eyebrow">'+s.eyebrow+'</div><h2>'+s.h2+'</h2>'+
+      '<p>'+s.lead+'</p><div class="reveal"></div>';
+    var rbox=rv.querySelector(".reveal"), opened=0;
+    s.items.forEach(function(it,n){
+      var row=el('<div class="rv"></div>');
+      row.innerHTML='<button class="rv-top" type="button" aria-expanded="false">'+
+        '<span class="rv-num">'+(n+1)+'</span><span>'+it.t+'</span>'+
+        '<span class="rv-sign">+</span></button>'+
+        '<div class="rv-body hidden">'+it.b+'</div>';
+      var top=row.querySelector(".rv-top"), bod=row.querySelector(".rv-body");
+      top.addEventListener("click",function(){
+        var open=row.classList.toggle("open");
+        bod.classList.toggle("hidden",!open);
+        top.setAttribute("aria-expanded",open?"true":"false");
+        row.querySelector(".rv-sign").textContent=open?"\u2212":"+";
+        if(open&&!row.dataset.seen){row.dataset.seen="1";opened++;
+          if(opened===s.items.length) rv.querySelector(".done-note").textContent="All open. Keep them in this order.";}
+      });
+      rbox.appendChild(row);
+    });
+    rv.appendChild(el('<div class="done-note"></div>'));
+    rv.appendChild(el('<div class="step-note">'+s.close+'</div>'));
+    stage.appendChild(rv);
+    stage.appendChild(nav(true,"Continue",function(){i++;render();}));
+    return;
+  }
+
+  if(s.type==="grid"){
+    var gd=el('<div class="card"></div>');
+    gd.innerHTML='<div class="eyebrow">Your planning page</div>'+
+      '<h2>Draw this before you write anything</h2>'+
+      '<p>Nobody hands you a planning grid. <span class="hl">Draw it yourself</span> on a spare page or at the back of your answer book.</p>'+
+      '<p>Two boxes and a heading. It takes about a minute.</p>'+
+      '<div class="stimulus">'+PLANGRID+'</div>'+
+      '<p style="margin-top:1rem">Fill both columns before you choose a side. You cannot tell which side you can prove until you see both.</p>';
+    stage.appendChild(gd);
+    stage.appendChild(nav(true,"Continue",function(){i++;render();}));
+    return;
+  }
+
+  if(s.type==="ladder"){
+    var ld=el('<div class="card"></div>');
+    ld.innerHTML='<div class="eyebrow">The IEB rubric for the discursive essay</div>'+
+      '<h2>How your essay is levelled</h2>'+
+      '<p>This is the rubric the marker actually uses. <span class="hl">It is not a tally.</span> '+
+      'They read the whole essay, decide which level most of it fits, and mark it there.</p>'+
+      '<p>Five things are weighed. <span class="hl">None of them carries its own score.</span></p>'+
+      '<div class="dims"><span class="dim">Argument</span><span class="dim">Evidence</span>'+
+      '<span class="dim">Style</span><span class="dim">Structure</span>'+
+      '<span class="dim">Main impression</span></div>'+
+      '<p style="margin-top:1rem">Tap a level to see what it asks for.</p><div class="lad"></div>';
+    var lbox=ld.querySelector(".lad");
+    LEVELS.forEach(function(L){
+      var row=el('<div class="lv"></div>');
+      row.innerHTML='<button class="lv-top" type="button" aria-expanded="false">'+
+        '<span class="lv-name">'+L.n+'</span><span class="lv-mark">'+L.m+'</span>'+
+        '<span class="lv-gist">'+L.g+'</span></button>'+
+        '<div class="lv-body hidden"><dl>'+
+        '<dt>Development of argument</dt><dd>'+L.k+'</dd>'+
+        '<dt>Evidence</dt><dd>'+L.e+'</dd>'+
+        '<dt>Style of writing</dt><dd>'+L.s+'</dd>'+
+        '<dt>Structure</dt><dd>'+L.t+'</dd>'+
+        '<dt>Main impression</dt><dd>'+L.i+'</dd></dl></div>';
+      var t=row.querySelector(".lv-top"), b=row.querySelector(".lv-body");
+      t.addEventListener("click",function(){
+        var open=row.classList.toggle("open");
+        b.classList.toggle("hidden",!open);
+        t.setAttribute("aria-expanded",open?"true":"false");
+      });
+      lbox.appendChild(row);
+    });
+    ld.appendChild(el('<div class="step-note"><b>Open level 7 and level 6 together.</b> '+
+      'The evidence descriptions are close. What changes is whether you argued or '+
+      'retold. That one word, <span class="hl">narrative</span>, is where most good '+
+      'candidates lose marks they had already earned.</div>'));
+    stage.appendChild(ld);
+    stage.appendChild(nav(true,"Continue",function(){i++;render();}));
+    return;
+  }
+
+  if(s.type==="mtaIntro"){
+    var d4=el('<div class="card"></div>');
+    d4.innerHTML='<div class="eyebrow">Mark this answer</div>'+
+      '<h2>Now you hold the pen</h2>'+
+      '<p>Three candidates wrote a body paragraph on the Berlin Blockade for the question you have been working from.</p>'+
+      '<p>All three know the history. All three are about the same length. What separates them is what the facts are doing.</p>'+
+      '<p>Read each one and decide what the marker does with it.</p>';
+    stage.appendChild(d4);
+    stage.appendChild(nav(true,"Read the first answer",function(){i++;render();}));
+    return;
+  }
+
+  if(s.type==="results"){
+    var got=log.filter(function(r){return r.ok;}).length;
+    var pct=scoredTotal?Math.round(got/scoredTotal*100):0;
+    var band = pct>=85?"Exam ready":pct>=68?"Strong":pct>=50?"Solid":pct>=34?"Patchy":"Start again";
+    var advice = pct>=85
+      ? "You can tell argument from retelling, and you know where focus belongs. Plan a full essay and write it against a clock."
+      : pct>=68
+      ? "The shape is there. Go back over anything about focus, then write two body paragraphs on this question."
+      : pct>=50
+      ? "You know the difference in theory. Reread the rubric and the paragraph builder, then run this again."
+      : pct>=34
+      ? "Run this again from the start. Most of what is missing is the line between arguing and retelling."
+      : "Take it again slowly from the top. Section A rewards a habit you can build in one sitting.";
+    var d5=el('<div class="cover"></div>');
+    d5.innerHTML='<div class="eyebrow">How you did</div>'+
+      '<div class="score">'+got+'<small>/'+scoredTotal+'</small></div>'+
+      '<div class="band">'+band+'</div>'+
+      '<p>'+advice+'</p>'+
+      '<h3>What you judged</h3><div class="recap">'+
+      log.map(function(r){return '<div><span>'+esc(r.label)+'</span><span>'+
+        (r.ok?"Correct":"Missed")+'</span></div>';}).join("")+'</div>'+
+      '';
+    var acts=el('<div class="nav"></div>');
+    var carry=el('<button class="go results-finish" type="button">Finish</button>');
+    carry.addEventListener("click",openCarry);
+    var again=el('<button class="go ghost" type="button">Run it again</button>');
+    again.addEventListener("click",function(){
+      i=0; answered={}; log=[]; perms={}; render();
+    });
+    acts.appendChild(carry); acts.appendChild(again);
+    d5.appendChild(acts);
+    stage.appendChild(d5);
+    return;
+  }
+
+  /* question and mta share the option machinery */
+  var isMTA=(s.type==="mta");
+  var card=el('<div class="card"></div>');
+  var head='<div class="qhead"><span class="marks">'+(isMTA?"Practice":s.marks)+'</span></div>';
+  var body=isMTA
+    ? '<div class="eyebrow">Answer '+s.id+' of C</div><div class="script">'+s.script+'</div>'+
+      '<div class="dims"><span class="dim">Knowledge</span><span class="dim">Evidence</span>'+
+      '<span class="dim">Significance</span><span class="dim">Main impression</span></div>'+
+      '<div class="q" style="margin-top:1.1rem">'+s.q+'</div>'
+    : '<div class="q">'+s.q+'</div>';
+  card.innerHTML=head+body+'<div class="opts"></div>';
+  var box=card.querySelector(".opts");
+  var keys=["A","B","C","D"];
+  /* One nav block per screen. Before answering it holds Back only; answering
+     rebuilds it with Continue as well. Appending a second block here was
+     putting two Back buttons on the page. */
+  var navBox=el('<div class="nav"></div>');
+  if(i>0){
+    var backBtn=el('<button class="go ghost" type="button">Back</button>');
+    backBtn.addEventListener("click",function(){i--;render();});
+    navBox.appendChild(backBtn);
+  }
+  var order=perm(i,s.opts.length);
+  var shownCorrect=order.indexOf(s.correct);
+
+  /* Showing the answered state. This runs both when the learner answers and
+     when they come back to a question they have already done, so returning to
+     it shows their answer again instead of a dead screen they cannot leave. */
+  function reveal(n, record){
+    var orig=order[n], ok=(orig===s.correct);
+    Array.prototype.forEach.call(box.children,function(o,m){
+      o.disabled=true;
+      if(m===shownCorrect) o.classList.add("right");
+      else if(m===n) o.classList.add("wrong");
+    });
+    if(record && s.scored!==false){
+      log.push({label:(isMTA?("Answer "+s.id):(s.short||s.q)), ok:ok});
+    }
+    var e=el('<div class="fb '+(ok?"y":"n")+'"></div>');
+    e.innerHTML='<span class="verdict '+(ok?"y":"n")+'">'+
+      '<span class="mk" aria-hidden="true">'+(ok?"\u2713":"\u2717")+'</span>'+
+      (ok?"Correct":"Not this one")+'</span>'+
+      ((s.why&&s.why[orig])?'<p class="pick">'+label(s.why[orig],order,keys)+'</p>':'')+
+      '<p>'+label(s.expl,order,keys)+'</p>';
+    card.appendChild(e);
+    navBox.innerHTML="";
+    var fresh=nav(i>0, i===FLOW.length-2?"See where you stand":"Continue",
+      function(){i++;render();});
+    while(fresh.firstChild) navBox.appendChild(fresh.firstChild);
+  }
+
+  order.forEach(function(orig,n){
+    var b=el('<button class="opt" type="button"><span class="key">'+keys[n]+
+             '</span><span>'+esc(s.opts[orig])+'</span></button>');
+    b.addEventListener("click",function(){
+      if(answered[i]!==undefined) return;
+      answered[i]=n;
+      reveal(n, true);
+    });
+    box.appendChild(b);
+  });
+  /* already answered: replay it, and do not log it a second time */
+  if(answered[i]!==undefined) reveal(answered[i], false);
+  stage.appendChild(card);
+  stage.appendChild(navBox);
+}
+
+render();
+})();
+</script>
+</body>
+</html>
