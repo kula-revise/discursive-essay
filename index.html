@@ -631,51 +631,6 @@ var FLOW=[
 ];
 
 
-/* The IEB generic rubric for extended writing, summarised in our own words.
-   Marked as a whole, out of thirty, by level. No dimension has its own score. */
-var LEVELS=[
- {n:"Level 7+",m:"27 to 30",g:"The best answer you could write in an exam room",
-  k:"Excellent knowledge. Every sub-question answered fully.",
-  e:"Outstanding choice of facts.",
-  s:"Significance shown very well.",
-  i:"Very small slips do not stop you reaching the top."},
- {n:"Level 7",m:"24 to 26",g:"Very good, with a few gaps",
-  k:"Very good knowledge. Every sub-question answered very well.",
-  e:"Very good choice of facts.",
-  s:"Significance shown well.",
-  i:"Minor errors and a few gaps, but a very good answer."},
- {n:"Level 6",m:"21 to 23",g:"Adequate, some gaps and some errors",
-  k:"Good knowledge. Sub-questions largely answered.",
-  e:"Mostly correct facts.",
-  s:"Significance shown clearly.",
-  i:"An adequate answer with some gaps."},
- {n:"Level 5",m:"18 to 20",g:"Answers the question but short on detail",
-  k:"Solid knowledge. Sub-questions not answered well.",
-  e:"Correct facts, with gaps and things left out.",
-  s:"Significance understood, with lapses.",
-  i:"Tends to be vague. Short on specific detail."},
- {n:"Level 4",m:"15 to 17",g:"Generally vague, repetition showing",
-  k:"Fair knowledge. Sub-questions not answered fully.",
-  e:"Some correct facts, with gaps.",
-  s:"Significance shown, with important omissions.",
-  i:"A generally vague answer. Repetition is visible."},
- {n:"Level 3",m:"12 to 14",g:"Glimpses of evidence, same points repeated",
-  k:"Some knowledge. Sub-questions poorly answered.",
-  e:"Flawed facts, with errors and significant gaps.",
-  s:"Significance shown only in a limited way.",
-  i:"Shows glimpses. Repeats the same points."},
- {n:"Level 2",m:"9 to 11",g:"Very little specific detail, major flaws",
-  k:"Limited knowledge. Sub-questions barely answered.",
-  e:"Limited facts, or serious errors.",
-  s:"Significance barely understood.",
-  i:"Very repetitive, with major flaws."},
- {n:"Level 1",m:"0 to 8",g:"Reads as off-topic, or nearly empty of fact",
-  k:"Little or no knowledge. Sub-questions not answered.",
-  e:"Facts severely limited, or simply wrong.",
-  s:"Significance not understood.",
-  i:"An incomplete answer with little or no factual content."}
-];
-
 
 /* Three things to take into the exam, shown on request rather than
    added to the bottom of a screen the learner has already scrolled. */
@@ -950,8 +905,9 @@ function render(){
   var head='<div class="qhead"><span class="marks">'+(isMTA?"Practice":s.marks)+'</span></div>';
   var body=isMTA
     ? '<div class="eyebrow">Answer '+s.id+' of C</div><div class="script">'+s.script+'</div>'+
-      '<div class="dims"><span class="dim">Knowledge</span><span class="dim">Evidence</span>'+
-      '<span class="dim">Significance</span><span class="dim">Main impression</span></div>'+
+      '<div class="dims"><span class="dim">Argument</span><span class="dim">Evidence</span>'+
+      '<span class="dim">Style</span><span class="dim">Structure</span>'+
+      '<span class="dim">Main impression</span></div>'+
       '<div class="q" style="margin-top:1.1rem">'+s.q+'</div>'
     : '<div class="q">'+s.q+'</div>';
   card.innerHTML=head+body+'<div class="opts"></div>';
